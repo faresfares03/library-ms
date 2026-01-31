@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>المستعيرون • LibraryMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+
+<body>
+  <div class="bg"><div class="bg__frame"></div></div>
+
+  <div class="container">
+    <!-- Top Nav -->
+    <div class="nav">
+      <div class="brand">
+        <div class="brand__mark">L</div>
+        <div class="brand__text">
+          <div class="brand__name">LibraryMS</div>
+          <div class="brand__sub">إدارة المستعيرين</div>
+        </div>
+      </div>
+
+      <div class="navlinks">
+        <a href="dashboard.html">الرئيسية</a>
+        <a href="books.html">الكتب</a>
+        <a class="active" href="borrowers.html">المستعيرون</a>
+        <a href="loans.html">الإعارات</a>
+      </div>
+
+      <div class="row">
+        <span id="userBox" class="badge"></span>
+        <button class="btn secondary" onclick="logout()">تسجيل خروج</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="sectionTitle">
+      <div>
+        <h2>المستعيرون</h2>
+        <p>إضافة مستعير، البحث، وعرض بيانات الاتصال والملاحظات</p>
+      </div>
+
+      <div class="row">
+        <input id="q" class="input" style="width:320px" placeholder="بحث: الاسم، الهاتف، البريد، رقم الهوية">
+        <button id="btnSearch" class="btn">بحث</button>
+        <button id="btnAdd" class="btn secondary">إضافة مستعير</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+      <h3>قائمة المستعيرين</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>الهاتف</th>
+            <th>البريد</th>
+            <th>رقم الهوية</th>
+            <th>ملاحظات</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="small" style="display:none;margin-top:8px">
+        لا يوجد مستعيرون بعد. ابدأ بإضافة أول مستعير من زر “إضافة مستعير”.
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Borrower -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h3>إضافة مستعير</h3>
+        <button class="btn secondary" id="btnClose">إغلاق</button>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px">
+        <input id="full_name" class="input" placeholder="الاسم الكامل *">
+        <input id="phone" class="input" placeholder="رقم الهاتف (اختياري)">
+        <input id="email" class="input" placeholder="البريد الإلكتروني (اختياري)">
+        <input id="national_id" class="input" placeholder="رقم الهوية (اختياري)">
+        <textarea id="notes" class="input" style="grid-column:1 / -1" placeholder="ملاحظات (اختياري)"></textarea>
+      </div>
+
+      <div class="row" style="justify-content:flex-start; margin-top:12px">
+        <button class="btn" id="btnSave">حفظ</button>
+        <button class="btn secondary" id="btnClear">تفريغ</button>
+        <div id="msg" class="small"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/borrowers.js"></script>
+  <script src="assets/js/toast.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تسجيل الدخول • LibraryMS</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/login.css" />
+
+  <!-- RTL tweaks (خفيفة) -->
+  <style>
+    body{font-family:"Cairo","Inter",system-ui,Segoe UI,Arial}
+    .logo__text{text-align:right}
+    .field__control{direction:rtl}
+    .field__control i{margin-left:6px; margin-right:0}
+    .eye{margin-right:auto; margin-left:0}
+    .subtitle,.field__label,.link,.foot{letter-spacing:0}
+  </style>
+</head>
+
+<body>
+  <main class="auth">
+    <!-- Background layers -->
+    <div class="bg">
+      <div class="bg__frame"></div>
+
+      <!-- Decorative blobs (SVG) -->
+      <svg class="blob blob--left" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#66d0ff" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#1b6bff" stop-opacity=".08"/>
+          </linearGradient>
+          <filter id="blur1" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="14"/>
+          </filter>
+        </defs>
+        <path filter="url(#blur1)" fill="url(#g1)"
+          d="M311 70c34 35 38 91 29 137-9 46-31 83-64 112-33 29-77 50-122 39-46-11-94-53-116-101-22-48-18-101 11-139 29-38 83-62 131-63 48-1 97 21 131 55Z"/>
+      </svg>
+
+      <svg class="blob blob--right" viewBox="0 0 420 420" aria-hidden="true">
+        <defs>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9af4ff" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#1b6bff" stop-opacity=".06"/>
+          </linearGradient>
+          <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="16"/>
+          </filter>
+        </defs>
+        <path filter="url(#blur2)" fill="url(#g2)"
+          d="M326 118c37 47 46 111 28 164-18 53-63 96-121 109-58 13-129-3-165-49-36-46-38-123-5-175 33-52 101-79 155-78 54 1 71 7 108 29Z"/>
+      </svg>
+
+      <!-- 3D-ish squiggles -->
+      <div class="squiggle s1"></div>
+      <div class="squiggle s2"></div>
+      <div class="squiggle s3"></div>
+
+      <!-- Loading ring -->
+      <div class="ring" aria-hidden="true"></div>
+
+      <!-- Left mini icon cluster -->
+      <div class="mini">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Glass card -->
+    <section class="card" role="region" aria-label="Login form">
+      <div class="card__top">
+        <div class="logo">
+          <!-- <div class="logo__mark">L</div> -->
+          <div class="logo__text">
+            <!-- <div class="logo__name">شعارك هنا</div>
+            <div class="logo__sub">LibraryMS</div> -->
+          </div>
+        </div>
+      </div>
+
+      <h1 class="title">تسجيل الدخول</h1>
+      <p class="subtitle">مرحبًا بعودتك! أدخل بياناتك للمتابعة</p>
+
+      <form id="loginForm" class="form" autocomplete="on">
+        <label class="field">
+          <span class="field__label">البريد الإلكتروني</span>
+          <div class="field__control">
+            <i class="fa-regular fa-envelope"></i>
+            <input id="email" type="email" placeholder="username@gmail.com" required />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field__label">كلمة المرور</span>
+          <div class="field__control">
+            <i class="fa-solid fa-lock"></i>
+            <input id="password" type="password" placeholder="أدخل كلمة المرور" required />
+            <button class="eye" type="button" id="togglePw" aria-label="Toggle password">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </label>
+
+        <div class="row">
+          <a class="link" href="#" onclick="alert('ميزة لاحقاً'); return false;">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button class="btn" type="submit">
+          <span>دخول</span>
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div id="msg" class="msg" aria-live="polite"></div>
+
+        <div class="divider">
+          <span>أو تابع باستخدام</span>
+        </div>
+
+        <div class="social">
+          <button type="button" class="social__btn" title="Google" onclick="alert('OAuth لاحقاً')">
+            <i class="fa-brands fa-google"></i>
+          </button>
+          <button type="button" class="social__btn" title="GitHub" onclick="alert('OAuth لاحقاً')">
+            <i class="fa-brands fa-github"></i>
+          </button>
+          <button type="button" class="social__btn" title="Facebook" onclick="alert('OAuth لاحقاً')">
+            <i class="fa-brands fa-facebook-f"></i>
+          </button>
+        </div>
+
+        <p class="foot">
+          ليس لديك حساب؟
+          <a class="link" href="register.html">إنشاء حساب مجانًا</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+
+  <script>
+    const pw = document.getElementById("password");
+    const toggle = document.getElementById("togglePw");
+    toggle.addEventListener("click", () => {
+      pw.type = pw.type === "password" ? "text" : "password";
+      toggle.querySelector("i").className = pw.type === "password" ? "fa-regular fa-eye" : "fa-regular fa-eye-slash";
+    });
+
+    const msg = (type, text) => {
+      const el = document.getElementById("msg");
+      el.className = "msg " + type;
+      el.textContent = text;
+    };
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg("", "");
+
+      try {
+        await API.req("/api/auth/login", "POST", {
+          email: document.getElementById("email").value,
+          password: document.getElementById("password").value
+        });
+
+        msg("ok", "تم تسجيل الدخول ✅ جاري التحويل...");
+        setTimeout(() => location.href = "dashboard.html", 500);
+      } catch (err) {
+        msg("err", "البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>إنشاء حساب • LibraryMS</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/register.css" />
+
+  <!-- RTL tweaks -->
+  <style>
+    body{font-family:"Cairo","Inter",system-ui,Segoe UI,Arial}
+    .logo__text{text-align:right}
+    .field__control{direction:rtl}
+    .field__control i{margin-left:6px; margin-right:0}
+    .eye{margin-right:auto; margin-left:0}
+    .pwbox__top{direction:rtl}
+    .subtitle,.field__label,.foot{letter-spacing:0}
+  </style>
+</head>
+
+<body>
+  <main class="auth">
+    <div class="bg">
+      <div class="bg__frame"></div>
+
+      <svg class="blob blob--left" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1r" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#66d0ff" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#1b6bff" stop-opacity=".08"/>
+          </linearGradient>
+          <filter id="blur1r" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="14"/>
+          </filter>
+        </defs>
+        <path filter="url(#blur1r)" fill="url(#g1r)"
+          d="M311 70c34 35 38 91 29 137-9 46-31 83-64 112-33 29-77 50-122 39-46-11-94-53-116-101-22-48-18-101 11-139 29-38 83-62 131-63 48-1 97 21 131 55Z"/>
+      </svg>
+
+      <svg class="blob blob--right" viewBox="0 0 420 420" aria-hidden="true">
+        <defs>
+          <linearGradient id="g2r" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9af4ff" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#1b6bff" stop-opacity=".06"/>
+          </linearGradient>
+          <filter id="blur2r" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="16"/>
+          </filter>
+        </defs>
+        <path filter="url(#blur2r)" fill="url(#g2r)"
+          d="M326 118c37 47 46 111 28 164-18 53-63 96-121 109-58 13-129-3-165-49-36-46-38-123-5-175 33-52 101-79 155-78 54 1 71 7 108 29Z"/>
+      </svg>
+
+      <div class="squiggle s1"></div>
+      <div class="squiggle s2"></div>
+      <div class="squiggle s3"></div>
+      <div class="ring" aria-hidden="true"></div>
+
+      <div class="mini">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <section class="card" role="region" aria-label="Register form">
+      <div class="card__top">
+        <div class="logo">
+          <div class="logo__mark">L</div>
+          <div class="logo__text">
+            <div class="logo__name">شعارك هنا</div>
+            <div class="logo__sub">LibraryMS</div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="title">إنشاء حساب</h1>
+      <p class="subtitle">أنشئ حسابك في نظام إدارة المكتبة</p>
+
+      <form id="registerForm" class="form" autocomplete="on">
+        <label class="field">
+          <span class="field__label">الاسم الكامل</span>
+          <div class="field__control">
+            <i class="fa-regular fa-user"></i>
+            <input id="fullName" type="text" placeholder="اكتب اسمك" required />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field__label">البريد الإلكتروني</span>
+          <div class="field__control">
+            <i class="fa-regular fa-envelope"></i>
+            <input id="email" type="email" placeholder="username@gmail.com" required />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field__label">كلمة المرور</span>
+          <div class="field__control">
+            <i class="fa-solid fa-lock"></i>
+            <input id="password" type="password" placeholder="أدخل كلمة المرور" required />
+            <button class="eye" type="button" id="togglePw" aria-label="Toggle password">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field__label">تأكيد كلمة المرور</span>
+          <div class="field__control">
+            <i class="fa-solid fa-shield-halved"></i>
+            <input id="password2" type="password" placeholder="أعد إدخال كلمة المرور" required />
+            <button class="eye" type="button" id="togglePw2" aria-label="Toggle confirm password">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </label>
+
+        <div class="pwbox">
+          <div class="pwbox__top">
+            <span class="pwbox__label">قوة كلمة المرور</span>
+            <span id="pwLevel" class="pwbox__level">—</span>
+          </div>
+          <div class="meter">
+            <span id="m1"></span><span id="m2"></span><span id="m3"></span><span id="m4"></span>
+          </div>
+          <div class="small">
+            يجب أن تحتوي: 8+ أحرف، حرف كبير وصغير، رقم، ورمز.
+          </div>
+        </div>
+
+        <button class="btn" type="submit">
+          <span>إنشاء الحساب</span>
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div id="msg" class="msg" aria-live="polite"></div>
+
+        <div class="divider">
+          <span>أو تابع باستخدام</span>
+        </div>
+
+        <div class="social">
+          <button type="button" class="social__btn" title="Google" onclick="alert('OAuth لاحقاً')">
+            <i class="fa-brands fa-google"></i>
+          </button>
+          <button type="button" class="social__btn" title="GitHub" onclick="alert('OAuth لاحقاً')">
+            <i class="fa-brands fa-github"></i>
+          </button>
+          <button type="button" class="social__btn" title="Facebook" onclick="alert('OAuth لاحقاً')">
+            <i class="fa-brands fa-facebook-f"></i>
+          </button>
+        </div>
+
+        <p class="foot">
+          لديك حساب مسبقاً؟
+          <a class="link" href="login.html">تسجيل الدخول</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script>
+    // Toggle password
+    const pw1 = document.getElementById("password");
+    const pw2 = document.getElementById("password2");
+
+    document.getElementById("togglePw").addEventListener("click", () => {
+      pw1.type = pw1.type === "password" ? "text" : "password";
+      document.querySelector("#togglePw i").className = pw1.type === "password" ? "fa-regular fa-eye" : "fa-regular fa-eye-slash";
+    });
+    document.getElementById("togglePw2").addEventListener("click", () => {
+      pw2.type = pw2.type === "password" ? "text" : "password";
+      document.querySelector("#togglePw2 i").className = pw2.type === "password" ? "fa-regular fa-eye" : "fa-regular fa-eye-slash";
+    });
+
+    // Strength (same as backend)
+    function scorePassword(p){
+      let s = 0;
+      if(p.length >= 8) s++;
+      if(/[A-Z]/.test(p)) s++;
+      if(/[a-z]/.test(p)) s++;
+      if(/[0-9]/.test(p)) s++;
+      if(/[^A-Za-z0-9]/.test(p)) s++;
+      return s; // 0..5
+    }
+    function isStrong(p){ return scorePassword(p) === 5; }
+
+    function updateMeter(p){
+      const sc = scorePassword(p);
+      const levelEl = document.getElementById("pwLevel");
+      const bars = [m1,m2,m3,m4];
+      bars.forEach(b => b.className="");
+
+      const filled = Math.max(0, Math.min(4, sc - 1));
+      for(let i=0;i<filled;i++) bars[i].classList.add("on");
+
+      let label = "—";
+      if(sc <= 2) label = "ضعيفة";
+      else if(sc === 3) label = "متوسطة";
+      else if(sc === 4) label = "جيدة";
+      else if(sc === 5) label = "قوية";
+
+      levelEl.textContent = label;
+      levelEl.className = "pwbox__level " + (sc===5 ? "ok" : (sc>=4 ? "warn" : "bad"));
+    }
+    pw1.addEventListener("input", e => updateMeter(e.target.value));
+    updateMeter("");
+
+    const msg = (type, text) => {
+      const el = document.getElementById("msg");
+      el.className = "msg " + type;
+      el.textContent = text;
+    };
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg("", "");
+
+      const full_name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = pw1.value;
+      const password2 = pw2.value;
+
+      if(!full_name || !email || !password) return msg("err","يرجى تعبئة جميع الحقول المطلوبة.");
+      if(password !== password2) return msg("err","كلمتا المرور غير متطابقتين.");
+      if(!isStrong(password)) return msg("err","كلمة المرور ضعيفة. اجعلها قوية حسب الشروط.");
+
+      try {
+        await API.req("/api/auth/register", "POST", { full_name, email, password });
+        msg("ok", "تم إنشاء الحساب ✅ جاري التحويل لتسجيل الدخول...");
+        setTimeout(() => location.href = "login.html", 700);
+      } catch (err) {
+        if(err.status === 409 && err.data?.error === "ACCOUNT_EXISTS") {
+          msg("err", "الحساب موجود بالفعل.");
+        } else if(err.status === 400 && err.data?.error === "WEAK_PASSWORD") {
+          msg("err", "كلمة المرور ضعيفة. اجعلها قوية.");
+        } else {
+          msg("err", "حدث خطأ في الخادم. حاول مجددًا.");
+        }
+      }
+    });
+  </script>
+</body>
+</html>

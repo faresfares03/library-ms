@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>الكتب • LibraryMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body>
+  <div class="bg"><div class="bg__frame"></div></div>
+
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="brand__mark">L</div>
+        <div class="brand__text">
+          <div class="brand__name">LibraryMS</div>
+          <div class="brand__sub">إدارة الكتب</div>
+        </div>
+      </div>
+
+      <div class="navlinks">
+        <a href="dashboard.html">الرئيسية</a>
+        <a class="active" href="books.html">الكتب</a>
+        <a href="borrowers.html">المستعيرون</a>
+        <a href="loans.html">الإعارات</a>
+      </div>
+
+      <div class="row">
+        <span id="userBox" class="badge"></span>
+        <button class="btn secondary" onclick="logout()">تسجيل خروج</button>
+      </div>
+    </div>
+
+    <div class="sectionTitle">
+      <div>
+        <h2>الكتب</h2>
+        <p>إضافة كتاب، بحث، وتجميع حسب النوع</p>
+      </div>
+      <div class="row">
+        <input id="q" class="input" style="width:320px" placeholder="بحث: عنوان، مؤلف، نوع، ISBN">
+        <button class="btn" id="btnSearch">بحث</button>
+        <button class="btn secondary" id="btnAdd">إضافة كتاب</button>
+      </div>
+    </div>
+
+    <div id="groups" class="grid"></div>
+  </div>
+
+  <!-- Modal: Add Book -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h3>إضافة كتاب</h3>
+        <button class="btn secondary" id="btnClose">إغلاق</button>
+      </div>
+      <div class="hr"></div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px">
+        <input id="title" class="input" placeholder="عنوان الكتاب *">
+        <input id="author" class="input" placeholder="المؤلف *">
+        <input id="genre" class="input" placeholder="النوع / التصنيف * (مثال: رواية)">
+        <input id="year" class="input" placeholder="سنة النشر (اختياري)" inputmode="numeric">
+        <input id="isbn" class="input" placeholder="ISBN (اختياري)">
+        <input id="copies" class="input" placeholder="عدد النسخ (افتراضي 1)" inputmode="numeric">
+      </div>
+
+      <div class="row" style="justify-content:flex-start; margin-top:12px">
+        <button class="btn" id="btnSave">حفظ</button>
+        <div id="msg" class="small"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/books.js"></script>
+  <script src="assets/js/toast.js"></script>
+
+</body>
+</html>
